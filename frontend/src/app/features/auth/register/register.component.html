@@ -1,0 +1,65 @@
+<!--
+  Register Form - Name, Email, Password, Role, TenantId
+  On success: Redirect to Login; user must login to get JWT
+-->
+<div class="auth-card">
+  <h1>Register</h1>
+  <p class="subtitle">Create an account for the multi-tenant alert system</p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+    @if (successMessage) {
+      <div class="success-message">{{ successMessage }}</div>
+    }
+
+    <div class="form-group">
+      <label for="name">Name</label>
+      <input id="name" type="text" formControlName="name" placeholder="Your name" />
+      @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+        <span class="field-error">Name required</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="you@example.com" />
+      @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+        <span class="field-error">Valid email required</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Min 8 characters" />
+      @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+        <span class="field-error">Password must be at least 8 characters</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="role">Role</label>
+      <select id="role" formControlName="role">
+        <option value="USER">User</option>
+        <option value="ADMIN">Admin</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="tenantId">Tenant ID</label>
+      <input id="tenantId" type="number" formControlName="tenantId" min="1" placeholder="1" />
+      @if (registerForm.get('tenantId')?.invalid && registerForm.get('tenantId')?.touched) {
+        <span class="field-error">Valid tenant ID required</span>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid || loading">
+      {{ loading ? 'Registering...' : 'Register' }}
+    </button>
+  </form>
+
+  <p class="auth-footer">
+    Already have an account? <a routerLink="/login">Login</a>
+  </p>
+</div>

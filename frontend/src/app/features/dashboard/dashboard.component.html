@@ -1,0 +1,41 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+    <button class="btn btn-outline" (click)="logout()">Logout</button>
+  </header>
+
+  <!-- Loading -->
+  <p class="loading" *ngIf="loading">
+    Loading statistics...
+  </p>
+
+  <!-- Error -->
+  <div class="error-message" *ngIf="!loading && errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid" *ngIf="!loading && stats">
+
+    <div class="stat-card total">
+      <span class="stat-value">{{ stats.totalAlerts }}</span>
+      <span class="stat-label">Total Alerts</span>
+    </div>
+
+    <div class="stat-card low">
+      <span class="stat-value">{{ stats.lowCount }}</span>
+      <span class="stat-label">Low</span>
+    </div>
+
+    <div class="stat-card medium">
+      <span class="stat-value">{{ stats.mediumCount }}</span>
+      <span class="stat-label">Medium</span>
+    </div>
+
+    <div class="stat-card high">
+      <span class="stat-value">{{ stats.highCount }}</span>
+      <span class="stat-label">High</span>
+    </div>
+
+  </div>
+</div>
